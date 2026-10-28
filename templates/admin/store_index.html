@@ -1,0 +1,8 @@
+{% extends "admin/index.html" %}
+{% block content %}
+{% if metrics %}
+<div class="metrics"><a href="{% url 'admin:store_order_changelist' %}"><small>كل الطلبات</small><strong>{{ metrics.orders }}</strong></a><a href="{% url 'admin:store_order_changelist' %}?status__exact=pending"><small>طلبات جديدة</small><strong>{{ metrics.pending }}</strong></a><div><small>المبالغ المستلمة</small><strong>{{ metrics.revenue }} دج</strong></div><a href="{% url 'admin:store_productvariant_changelist' %}"><small>خيارات بمخزون منخفض (≤ 5)</small><strong>{{ metrics.low_stock }}</strong></a></div>
+<div class="module"><h2>أحدث الطلبات</h2><table style="width:100%"><thead><tr><th>الطلب</th><th>العميل</th><th>الولاية</th><th>المجموع</th><th>الحالة</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td><a href="{% url 'admin:store_order_change' order.pk %}">{{ order.number }}</a></td><td>{{ order.first_name }} {{ order.last_name }}</td><td>{{ order.wilaya_name }}</td><td>{{ order.total }} دج</td><td>{{ order.get_status_display }}</td></tr>{% empty %}<tr><td colspan="5">ستظهر الطلبات هنا بمجرد إتمام عملية شراء من الموقع.</td></tr>{% endfor %}</tbody></table></div>
+{% endif %}
+{{ block.super }}
+{% endblock %}

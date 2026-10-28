@@ -1,0 +1,1287 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "name": "عسل السدر",
+      "slug": "sidr-honey",
+      "type": "honey",
+      "category": {
+        "id": 1,
+        "name": "العسل الطبيعي",
+        "slug": "honey",
+        "description": "نكهات من تنوّع طبيعتنا",
+        "image": "/images/products/honey.webp"
+      },
+      "price": 1800,
+      "description": "عسل بلون كهرماني عميق ونكهة غنية، يجمع عبق أزهار السدر في كل ملعقة. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "الأغواط",
+      "shortDescription": "عسل بلون كهرماني عميق ونكهة غنية، يجمع عبق أزهار السدر في كل ملعقة.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/products/honey.webp",
+          "alt": "عسل السدر",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل عسل السدر"
+        }
+      ],
+      "variants": [
+        {
+          "id": 100,
+          "sku": "RH-1-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1800,
+          "compareAtPrice": 2070,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 101,
+          "sku": "RH-1-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 3330,
+          "compareAtPrice": 3780,
+          "stockQuantity": 16,
+          "isDefault": false
+        },
+        {
+          "id": 102,
+          "sku": "RH-1-1000",
+          "sizeValue": 1,
+          "sizeUnit": "kg",
+          "price": 6300,
+          "compareAtPrice": 6840,
+          "stockQuantity": 20,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "الأغواط"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 42,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "tags": [
+        "عسل السدر",
+        "الأغواط",
+        "عسل طبيعي"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "عسل الجبل",
+      "slug": "mountain-honey",
+      "type": "honey",
+      "category": {
+        "id": 1,
+        "name": "العسل الطبيعي",
+        "slug": "honey",
+        "description": "نكهات من تنوّع طبيعتنا",
+        "image": "/images/products/honey.webp"
+      },
+      "price": 1500,
+      "description": "مذاق متوازن من أزهار المرتفعات، لرفقة دافئة مع الخبز الطازج والشاي. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "جبال جرجرة",
+      "shortDescription": "مذاق متوازن من أزهار المرتفعات، لرفقة دافئة مع الخبز الطازج والشاي.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/products/honey.webp",
+          "alt": "عسل الجبل",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل عسل الجبل"
+        }
+      ],
+      "variants": [
+        {
+          "id": 200,
+          "sku": "RH-2-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1500,
+          "compareAtPrice": 1725,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 201,
+          "sku": "RH-2-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 2775,
+          "compareAtPrice": 3150,
+          "stockQuantity": 16,
+          "isDefault": false
+        },
+        {
+          "id": 202,
+          "sku": "RH-2-1000",
+          "sizeValue": 1,
+          "sizeUnit": "kg",
+          "price": 5250,
+          "compareAtPrice": 5700,
+          "stockQuantity": 20,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "جبال جرجرة"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 39,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "tags": [
+        "عسل الجبل",
+        "جبال جرجرة",
+        "عسل طبيعي"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "عسل الكاليتوس",
+      "slug": "eucalyptus-honey",
+      "type": "honey",
+      "category": {
+        "id": 1,
+        "name": "العسل الطبيعي",
+        "slug": "honey",
+        "description": "نكهات من تنوّع طبيعتنا",
+        "image": "/images/products/honey.webp"
+      },
+      "price": 1200,
+      "description": "عسل ذو شخصية مميزة ولمسة عطرية مستوحاة من أزهار الكاليتوس. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "البليدة",
+      "shortDescription": "عسل ذو شخصية مميزة ولمسة عطرية مستوحاة من أزهار الكاليتوس.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/products/honey.webp",
+          "alt": "عسل الكاليتوس",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل عسل الكاليتوس"
+        }
+      ],
+      "variants": [
+        {
+          "id": 300,
+          "sku": "RH-3-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1200,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 301,
+          "sku": "RH-3-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 2220,
+          "stockQuantity": 16,
+          "isDefault": false
+        },
+        {
+          "id": 302,
+          "sku": "RH-3-1000",
+          "sizeValue": 1,
+          "sizeUnit": "kg",
+          "price": 4200,
+          "stockQuantity": 20,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "البليدة"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 36,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "tags": [
+        "عسل الكاليتوس",
+        "البليدة",
+        "عسل طبيعي"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "عسل متعدد الأزهار",
+      "slug": "wildflower-honey",
+      "type": "honey",
+      "category": {
+        "id": 1,
+        "name": "العسل الطبيعي",
+        "slug": "honey",
+        "description": "نكهات من تنوّع طبيعتنا",
+        "image": "/images/products/honey.webp"
+      },
+      "price": 1000,
+      "description": "باقة من نكهات الأزهار الموسمية، بطعم لطيف يناسب مائدة الإفطار. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "تيبازة",
+      "shortDescription": "باقة من نكهات الأزهار الموسمية، بطعم لطيف يناسب مائدة الإفطار.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/products/honey.webp",
+          "alt": "عسل متعدد الأزهار",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل عسل متعدد الأزهار"
+        }
+      ],
+      "variants": [
+        {
+          "id": 400,
+          "sku": "RH-4-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1000,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 401,
+          "sku": "RH-4-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 1850,
+          "stockQuantity": 16,
+          "isDefault": false
+        },
+        {
+          "id": 402,
+          "sku": "RH-4-1000",
+          "sizeValue": 1,
+          "sizeUnit": "kg",
+          "price": 3500,
+          "stockQuantity": 20,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "تيبازة"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 33,
+      "isBestSeller": true,
+      "isFeatured": false,
+      "tags": [
+        "عسل متعدد الأزهار",
+        "تيبازة",
+        "عسل طبيعي"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "حبوب اللقاح الطبيعية",
+      "slug": "bee-pollen",
+      "type": "pollen",
+      "category": {
+        "id": 2,
+        "name": "حبوب اللقاح",
+        "slug": "pollen",
+        "description": "حبيبات من قلب الزهرة",
+        "image": "/images/products/pollen.webp"
+      },
+      "price": 1200,
+      "description": "حبوب لقاح مختارة، يمكن إضافتها بكميات صغيرة إلى الزبادي أو وجبة الإفطار. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "المدية",
+      "shortDescription": "حبوب لقاح مختارة، يمكن إضافتها بكميات صغيرة إلى الزبادي أو وجبة الإفطار.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/products/pollen.webp",
+          "alt": "حبوب اللقاح الطبيعية",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/products/pollen.webp",
+          "alt": "تفاصيل حبوب اللقاح الطبيعية"
+        }
+      ],
+      "variants": [
+        {
+          "id": 500,
+          "sku": "RH-5-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1200,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 501,
+          "sku": "RH-5-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 2220,
+          "stockQuantity": 16,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "المدية"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 30,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "tags": [
+        "حبوب اللقاح الطبيعية",
+        "المدية",
+        "منتجات الخلية"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "غذاء الملكات",
+      "slug": "royal-jelly",
+      "type": "royal_jelly",
+      "category": {
+        "id": 3,
+        "name": "غذاء الملكات",
+        "slug": "royal-jelly",
+        "description": "من نفائس الخلية",
+        "image": "/images/placeholders/royal-jelly.svg"
+      },
+      "price": 2200,
+      "description": "غذاء ملكات بعبوات صغيرة محكمة، يتطلب الحفظ المبرد وفق تعليمات العبوة. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "الجزائر",
+      "shortDescription": "غذاء ملكات بعبوات صغيرة محكمة، يتطلب الحفظ المبرد وفق تعليمات العبوة.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/placeholders/royal-jelly.svg",
+          "alt": "غذاء الملكات",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/placeholders/royal-jelly.svg",
+          "alt": "تفاصيل غذاء الملكات"
+        }
+      ],
+      "variants": [
+        {
+          "id": 600,
+          "sku": "RH-6-10",
+          "sizeValue": 10,
+          "sizeUnit": "g",
+          "price": 2200,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 601,
+          "sku": "RH-6-20",
+          "sizeValue": 20,
+          "sizeUnit": "g",
+          "price": 4070,
+          "stockQuantity": 16,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "الجزائر"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ مبرداً حسب تعليمات العبوة."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 27,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "tags": [
+        "غذاء الملكات",
+        "الجزائر",
+        "منتجات الخلية"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "شمع العسل الطبيعي",
+      "slug": "natural-beeswax",
+      "type": "beeswax",
+      "category": {
+        "id": 4,
+        "name": "شمع العسل",
+        "slug": "beeswax",
+        "description": "طبيعي، بسيط، ومتعدد الاستخدام",
+        "image": "/images/placeholders/beeswax.svg"
+      },
+      "price": 650,
+      "description": "شمع طبيعي بلونه الدافئ ورائحته اللطيفة، مناسب للأعمال اليدوية وصناعة الشموع. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "البويرة",
+      "shortDescription": "شمع طبيعي بلونه الدافئ ورائحته اللطيفة، مناسب للأعمال اليدوية وصناعة الشموع.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/placeholders/beeswax.svg",
+          "alt": "شمع العسل الطبيعي",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/placeholders/beeswax.svg",
+          "alt": "تفاصيل شمع العسل الطبيعي"
+        }
+      ],
+      "variants": [
+        {
+          "id": 700,
+          "sku": "RH-7-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 650,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 701,
+          "sku": "RH-7-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 1203,
+          "stockQuantity": 0,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "البويرة"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "للأعمال اليدوية وصناعة الشموع."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 24,
+      "isBestSeller": false,
+      "isFeatured": false,
+      "tags": [
+        "شمع العسل الطبيعي",
+        "البويرة",
+        "منتجات الخلية"
+      ]
+    },
+    {
+      "id": 8,
+      "name": "خلطة العسل وحبوب اللقاح",
+      "slug": "honey-pollen-blend",
+      "type": "blend",
+      "category": {
+        "id": 5,
+        "name": "الخلطات",
+        "slug": "blends",
+        "description": "مذاقات تتكامل بعناية",
+        "image": "/images/hero/honey.webp"
+      },
+      "price": 1900,
+      "description": "مزيج مختار من العسل الطبيعي وحبوب اللقاح، بقوام غني ومذاق متوازن. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "الجزائر",
+      "shortDescription": "مزيج مختار من العسل الطبيعي وحبوب اللقاح، بقوام غني ومذاق متوازن.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/hero/honey.webp",
+          "alt": "خلطة العسل وحبوب اللقاح",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل خلطة العسل وحبوب اللقاح"
+        }
+      ],
+      "variants": [
+        {
+          "id": 800,
+          "sku": "RH-8-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 1900,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 801,
+          "sku": "RH-8-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 3515,
+          "stockQuantity": 16,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "الجزائر"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 21,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "tags": [
+        "خلطة العسل وحبوب اللقاح",
+        "الجزائر",
+        "منتجات الخلية"
+      ]
+    },
+    {
+      "id": 9,
+      "name": "خلطة العسل وغذاء الملكات",
+      "slug": "honey-royal-blend",
+      "type": "blend",
+      "category": {
+        "id": 5,
+        "name": "الخلطات",
+        "slug": "blends",
+        "description": "مذاقات تتكامل بعناية",
+        "image": "/images/hero/honey.webp"
+      },
+      "price": 2600,
+      "description": "مزيج من منتجات الخلية للاستهلاك ضمن نمط غذائي متوازن. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "الجزائر",
+      "shortDescription": "مزيج من منتجات الخلية للاستهلاك ضمن نمط غذائي متوازن.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/hero/honey.webp",
+          "alt": "خلطة العسل وغذاء الملكات",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل خلطة العسل وغذاء الملكات"
+        }
+      ],
+      "variants": [
+        {
+          "id": 900,
+          "sku": "RH-9-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 2600,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 901,
+          "sku": "RH-9-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 4810,
+          "stockQuantity": 16,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "الجزائر"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 18,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "tags": [
+        "خلطة العسل وغذاء الملكات",
+        "الجزائر",
+        "منتجات الخلية"
+      ]
+    },
+    {
+      "id": 10,
+      "name": "خلطة الطاقة والحيوية",
+      "slug": "honey-nuts-blend",
+      "type": "blend",
+      "category": {
+        "id": 5,
+        "name": "الخلطات",
+        "slug": "blends",
+        "description": "مذاقات تتكامل بعناية",
+        "image": "/images/hero/honey.webp"
+      },
+      "price": 2100,
+      "description": "عسل طبيعي مع اللوز والجوز، إضافة شهية لمائدتك. يحتوي على مكسرات. نختار مكوناتنا بعناية ونعبئها في ظروف مناسبة للحفاظ على خصائصها الطبيعية. بيانات المصدر والأسعار في هذا الكتالوج أمثلة للعرض.",
+      "source": "الجزائر",
+      "shortDescription": "عسل طبيعي مع اللوز والجوز، إضافة شهية لمائدتك. يحتوي على مكسرات.",
+      "images": [
+        {
+          "id": 1,
+          "src": "/images/hero/honey.webp",
+          "alt": "خلطة الطاقة والحيوية",
+          "isPrimary": true
+        },
+        {
+          "id": 2,
+          "src": "/images/hero/honey.webp",
+          "alt": "تفاصيل خلطة الطاقة والحيوية"
+        }
+      ],
+      "variants": [
+        {
+          "id": 1000,
+          "sku": "RH-10-250",
+          "sizeValue": 250,
+          "sizeUnit": "g",
+          "price": 2100,
+          "stockQuantity": 12,
+          "isDefault": true
+        },
+        {
+          "id": 1001,
+          "sku": "RH-10-500",
+          "sizeValue": 500,
+          "sizeUnit": "g",
+          "price": 3885,
+          "stockQuantity": 16,
+          "isDefault": false
+        }
+      ],
+      "attributes": [
+        {
+          "label": "المصدر",
+          "value": "الجزائر"
+        },
+        {
+          "label": "طريقة الحفظ",
+          "value": "يحفظ في مكان جاف وبارد بعيداً عن الشمس."
+        },
+        {
+          "label": "الاستخدام المقترح",
+          "value": "إضافة إلى مائدة الإفطار حسب الرغبة."
+        }
+      ],
+      "rating": 4.9,
+      "reviewCount": 15,
+      "isBestSeller": false,
+      "isFeatured": true,
+      "tags": [
+        "خلطة الطاقة والحيوية",
+        "الجزائر",
+        "منتجات الخلية"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "العسل الطبيعي",
+      "slug": "honey",
+      "description": "نكهات من تنوّع طبيعتنا",
+      "image": "/images/products/honey.webp"
+    },
+    {
+      "id": 2,
+      "name": "حبوب اللقاح",
+      "slug": "pollen",
+      "description": "حبيبات من قلب الزهرة",
+      "image": "/images/products/pollen.webp"
+    },
+    {
+      "id": 3,
+      "name": "غذاء الملكات",
+      "slug": "royal-jelly",
+      "description": "من نفائس الخلية",
+      "image": "/images/placeholders/royal-jelly.svg"
+    },
+    {
+      "id": 4,
+      "name": "شمع العسل",
+      "slug": "beeswax",
+      "description": "طبيعي، بسيط، ومتعدد الاستخدام",
+      "image": "/images/placeholders/beeswax.svg"
+    },
+    {
+      "id": 5,
+      "name": "الخلطات",
+      "slug": "blends",
+      "description": "مذاقات تتكامل بعناية",
+      "image": "/images/hero/honey.webp"
+    }
+  ],
+  "packs": [
+    {
+      "id": 1,
+      "slug": "discovery",
+      "name": "باقة الاكتشاف",
+      "description": "ثلاث نكهات، بداية حلوة للتعرّف على عالم العسل.",
+      "image": "/images/hero/honey.webp",
+      "price": 3900,
+      "originalPrice": 4300,
+      "stockQuantity": 10,
+      "items": [
+        {
+          "name": "عسل السدر 250 غ",
+          "quantity": 1
+        },
+        {
+          "name": "عسل الجبل 250 غ",
+          "quantity": 1
+        },
+        {
+          "name": "عسل الأزهار 250 غ",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "slug": "hive",
+      "name": "باقة منتجات الخلية",
+      "description": "اختيارات متكاملة من خيرات الخلية.",
+      "image": "/images/products/pollen.webp",
+      "price": 4600,
+      "originalPrice": 5200,
+      "stockQuantity": 8,
+      "items": [
+        {
+          "name": "عسل السدر 250 غ",
+          "quantity": 1
+        },
+        {
+          "name": "حبوب اللقاح 250 غ",
+          "quantity": 1
+        },
+        {
+          "name": "غذاء الملكات 10 غ",
+          "quantity": 1
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "slug": "family",
+      "name": "الباقة العائلية",
+      "description": "للحظات الإفطار التي تجمعنا.",
+      "image": "/images/hero/honey.webp",
+      "price": 6400,
+      "originalPrice": 7200,
+      "stockQuantity": 6,
+      "items": [
+        {
+          "name": "عسل الجبل 1 كغ",
+          "quantity": 1
+        },
+        {
+          "name": "عسل الأزهار 500 غ",
+          "quantity": 1
+        }
+      ]
+    }
+  ],
+  "wilayas": [
+    {
+      "code": 1,
+      "name": "أدرار",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 2,
+      "name": "الشلف",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 3,
+      "name": "الأغواط",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 4,
+      "name": "أم البواقي",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 5,
+      "name": "باتنة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 6,
+      "name": "بجاية",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 7,
+      "name": "بسكرة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 8,
+      "name": "بشار",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 9,
+      "name": "البليدة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 10,
+      "name": "البويرة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 11,
+      "name": "تمنراست",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 12,
+      "name": "تبسة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 13,
+      "name": "تلمسان",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 14,
+      "name": "تيارت",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 15,
+      "name": "تيزي وزو",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 16,
+      "name": "الجزائر",
+      "homeDeliveryPrice": 600,
+      "officeDeliveryPrice": 400
+    },
+    {
+      "code": 17,
+      "name": "الجلفة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 18,
+      "name": "جيجل",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 19,
+      "name": "سطيف",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 20,
+      "name": "سعيدة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 21,
+      "name": "سكيكدة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 22,
+      "name": "سيدي بلعباس",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 23,
+      "name": "عنابة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 24,
+      "name": "قالمة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 25,
+      "name": "قسنطينة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 26,
+      "name": "المدية",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 27,
+      "name": "مستغانم",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 28,
+      "name": "المسيلة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 29,
+      "name": "معسكر",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 30,
+      "name": "ورقلة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 31,
+      "name": "وهران",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 32,
+      "name": "البيض",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 33,
+      "name": "إليزي",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 34,
+      "name": "برج بوعريريج",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 35,
+      "name": "بومرداس",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 36,
+      "name": "الطارف",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 37,
+      "name": "تندوف",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 38,
+      "name": "تيسمسيلت",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 39,
+      "name": "الوادي",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 40,
+      "name": "خنشلة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 41,
+      "name": "سوق أهراس",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 42,
+      "name": "تيبازة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 43,
+      "name": "ميلة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 44,
+      "name": "عين الدفلى",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 45,
+      "name": "النعامة",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 46,
+      "name": "عين تموشنت",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 47,
+      "name": "غرداية",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 48,
+      "name": "غليزان",
+      "homeDeliveryPrice": 800,
+      "officeDeliveryPrice": 500
+    },
+    {
+      "code": 49,
+      "name": "تيميمون",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 50,
+      "name": "برج باجي مختار",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 51,
+      "name": "أولاد جلال",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 52,
+      "name": "بني عباس",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 53,
+      "name": "عين صالح",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 54,
+      "name": "عين قزام",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 55,
+      "name": "تقرت",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 56,
+      "name": "جانت",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 57,
+      "name": "المغير",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    },
+    {
+      "code": 58,
+      "name": "المنيعة",
+      "homeDeliveryPrice": 1100,
+      "officeDeliveryPrice": 800
+    }
+  ],
+  "faqs": [
+    {
+      "category": "الدفع",
+      "question": "هل الدفع عند الاستلام متوفر؟",
+      "answer": "نعم، يمكنك اختيار الدفع نقداً عند استلام طلبك. لا تحتاج إلى حساب لإتمام الطلب."
+    },
+    {
+      "category": "التوصيل",
+      "question": "هل توصلون إلى جميع الولايات؟",
+      "answer": "تتضمن النسخة التجريبية خيارات توصيل إلى 58 ولاية، للمنزل أو مكتب التوصيل. تُراجع التغطية والأسعار مع المتجر قبل الإطلاق."
+    },
+    {
+      "category": "التوصيل",
+      "question": "كم تستغرق مدة التوصيل؟",
+      "answer": "المدة التقديرية من يومين إلى خمسة أيام عمل حسب الولاية. يؤكد المتجر الموعد والتوفر عند معالجة الطلب الحقيقي."
+    },
+    {
+      "category": "حفظ المنتجات",
+      "question": "كيف أحفظ العسل؟",
+      "answer": "احفظ العسل في عبوة محكمة الإغلاق، في مكان جاف بعيداً عن الشمس والحرارة. اتبع دائماً التعليمات على العبوة."
+    },
+    {
+      "category": "الطلبات",
+      "question": "هل أحتاج إلى إنشاء حساب؟",
+      "answer": "لا. أضف المنتجات إلى السلة ثم أدخل بيانات الاتصال والتوصيل فقط."
+    },
+    {
+      "category": "المنتجات",
+      "question": "هل تبلور العسل أمر طبيعي؟",
+      "answer": "قد يختلف قوام العسل مع الوقت ودرجة الحرارة، وقد يتبلور طبيعياً. القوام وحده لا يكفي للحكم على مصدر العسل أو جودته."
+    },
+    {
+      "category": "حفظ المنتجات",
+      "question": "كيف يُحفظ غذاء الملكات؟",
+      "answer": "يتطلب غذاء الملكات عناية خاصة وحفظاً مبرداً وفق تعليمات المنتج. يتم التأكد من ترتيبات نقله مع المتجر."
+    }
+  ],
+  "testimonials": [
+    {
+      "name": "أمينة",
+      "city": "الجزائر",
+      "text": "أعجبني تنوّع الأحجام وسهولة اختيار المنتجات. التغليف الأنيق يضيف لمسة جميلة."
+    },
+    {
+      "name": "يوسف",
+      "city": "وهران",
+      "text": "باقة الاكتشاف فكرة جميلة للتعرّف على نكهات مختلفة ومشاركتها مع العائلة."
+    },
+    {
+      "name": "سارة",
+      "city": "قسنطينة",
+      "text": "تفاصيل المنتجات واضحة وتجربة الطلب بسيطة، خاصة من الهاتف."
+    }
+  ]
+}

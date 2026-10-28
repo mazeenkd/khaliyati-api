@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.admin-initial-password
+db.sqlite3
+media/
+staticfiles/
+.pytest_cache/
