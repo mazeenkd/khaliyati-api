@@ -21,7 +21,7 @@ class Command(BaseCommand):
                     price=v['price'],compare_at_price=v.get('compareAtPrice'),stock_quantity=v['stockQuantity'],is_default=v.get('isDefault',False))
             for i in p['images']: m.ProductImage.objects.create(product=product,image_url=i['src'],alt=i['alt'],is_primary=i.get('isPrimary',False))
             for a in p['attributes']: m.ProductAttribute.objects.create(product=product,**a)
-        category,_=m.Category.objects.get_or_create(slug='natural-products',defaults={'name':'منتجات طبيعية','description':'اختيارات طبيعية للعناية اليومية','image_url':'/images/placeholders/natural.svg','sort_order':6})
+        category,_=m.Category.objects.get_or_create(slug='natural-products',defaults={'name':'منتجات طبيعية','description':'سواك وفرش أسنان من الخيزران','image_url':'/images/placeholders/natural.svg','sort_order':6})
         for slug,name,price,description in [('bamboo-toothbrush','فرشاة أسنان من الخيزران',450,'فرشاة بمقبض من الخيزران للعناية اليومية بالأسنان.'),('natural-miswak','سواك طبيعي',250,'عود سواك طبيعي. يُحفظ نظيفاً وجافاً بين الاستخدامات.')]:
             product,created=m.Product.objects.get_or_create(slug=slug,defaults={'name':name,'category':category,'type':'natural','short_description':description,'description':description,'tags':['طبيعي','عناية','سواك' if 'miswak' in slug else 'فرشاة أسنان']})
             if created:
@@ -33,9 +33,9 @@ class Command(BaseCommand):
                 for item in p['items']: m.PackItem.objects.create(pack=pack,**item)
         for w in data['wilayas']:
             m.Wilaya.objects.get_or_create(code=w['code'],defaults={'name':w['name'],'home_delivery_price':w['homeDeliveryPrice'],'office_delivery_price':w['officeDeliveryPrice']})
-        m.SiteSettings.objects.get_or_create(pk=1,defaults={'announcement':'توصيل لكل الولايات • الدفع عند الاستلام • منتجات مختارة بعناية',
-            'hero_description':'عسل طبيعي ومنتجات مختارة من الخلية، نهتم بجودتها من المصدر إلى التعبئة.',
-            'footer_text':'من خيرات الطبيعة الجزائرية، منتجات طبيعية نختارها لكم بعناية.',
+        m.SiteSettings.objects.get_or_create(pk=1,defaults={'announcement':'التوصيل إلى جميع الولايات • الدفع عند الاستلام',
+            'hero_cta_label':'تسوّق الآن','hero_description':'اختر عسلك المفضّل من السدر والجبل والكاليتوس والأزهار، أو جرّبه مع اللوز والجوز.',
+            'footer_text':'عسل طبيعي وخلطات عسل ومنتجات للعناية اليومية.',
             'working_hours':'السبت – الخميس، 09:00 – 17:00','seo_title':'رحيق الخلية | منتجات طبيعية ومنتجات الخلية',
             'seo_description':'اكتشف العسل الطبيعي ومنتجات الخلية والعناية الطبيعية. الدفع عند الاستلام.',
             'terms':'يُراجَع توفر المنتجات وبيانات التوصيل مع العميل لتأكيد الطلب. الدفع عند الاستلام.',
@@ -43,18 +43,18 @@ class Command(BaseCommand):
         nav=[('الرئيسية','/'),('المتجر','/shop'),('العسل الطبيعي','/category/honey'),('منتجات طبيعية','/category/natural-products'),('الخلطات','/category/blends'),('الباقات','/packs'),('من نحن','/about'),('تواصل معنا','/contact')]
         for index,(label,url) in enumerate(nav): m.NavigationLink.objects.get_or_create(url=url,defaults={'label':label,'sort_order':index})
         m.ContentSection.objects.get_or_create(key='hero',defaults={'title':'الواجهة الرئيسية','sort_order':0})
-        sections=[('categories','تسوّق حسب الفئة','اكتشف خيرات الخلية',''),('bestsellers','من الخلية إلى مائدتك','الأكثر طلباً',''),
-            ('why','لماذا تختارنا؟','الجودة تبدأ من المصدر.','نختار منتجاتنا بعناية، ونهتم بطريقة حفظها وتعبئتها.'),
-            ('blends','خلطات مختارة','حين تتكامل خيرات الطبيعة',''),('story','حكايتنا من الأرض','وراء كل قطرة، حكاية من الطبيعة.','في رحيق الخلية، يجمعنا شغف بمنتجات النحل وتنوّع الطبيعة الجزائرية. نؤمن أن المنتج الطيب يبدأ من مصدره، ويصل إلى مائدتك بعناية.\n\nمن اختيار المنتجات إلى حفظها وتعبئتها، نهتم بالتفاصيل الصغيرة التي تصنع تجربة تستحق أن تشاركها مع من تحب.'),
-            ('packs','تركيبات مختارة للحظات أحلى','باقات مميزة',''),('testimonials','آراء العملاء','كلمات من محبّي الخلية',''),
-            ('faq','كل ما تود معرفته','أسئلتكم، بكل وضوح.','نساعدك على الاختيار بكل اطمئنان.'),
-            ('about','حكايتنا من الأرض','من الخلية إلى بيتك','في رحيق الخلية، يجمعنا شغف بمنتجات النحل وتنوّع الطبيعة الجزائرية.\n\nمن اختيار المنتجات إلى حفظها وتعبئتها، نهتم بالتفاصيل التي تصنع تجربة تستحق مشاركتها.'),
-            ('contact','نحن هنا من أجلك','يسعدنا أن نسمع منك','سؤال عن منتج؟ تحتاج إلى مساعدة في اختيارك؟ نحن هنا من أجلك.')]
+        sections=[('categories','','تسوّق حسب الفئة',''),('bestsellers','','الأكثر طلبًا',''),
+            ('why','','قبل أن تطلب','تعرّف على مكوّنات كل منتج واختر طريقة التوصيل التي تناسبك.'),
+            ('blends','','خلطات العسل',''),('story','','أيّ عسل تختار؟','إذا كنت تحب العسل الخفيف مع خبز الصباح، جرّب عسل الأزهار. أمّا إذا كنت تفضّل نكهة أقوى، فجرّب عسل السدر.\n\nفي متجرنا، نساعدك على الاختيار حسب ذوقك، من نوع العسل إلى حجم العبوة.'),
+            ('packs','','باقات العسل ومنتجات الخلية',''),('testimonials','','آراء الزبائن',''),
+            ('faq','','الأسئلة الشائعة','كيف أطلب؟ كم يكلف التوصيل؟ ومتى أدفع؟'),
+            ('about','','من نحن','نبيع العسل ومنتجات الخلية في الجزائر. ستجد في متجرنا عسل السدر والجبل والكاليتوس والأزهار، إلى جانب حبوب اللقاح وغذاء الملكات وشمع العسل.\n\nإذا احترت بين نوعين، أخبرنا كيف تحب أن تتناول العسل وما النكهة التي تفضّلها، وسنساعدك في الاختيار.'),
+            ('contact','','تواصل معنا','للاستفسار عن منتج، اذكر اسمه في رسالتك. ولمتابعة طلبك، أرسل لنا رقم الطلب.')]
         for index,(key,eyebrow,title,body) in enumerate(sections):
             m.ContentSection.objects.get_or_create(key=key,defaults={'eyebrow':eyebrow,'title':title,'body':body,'image_url':'/images/about/apiary.webp' if key in ['story','about'] else '', 'sort_order':index})
-        values=[('trust','منتجات طبيعية مختارة','','leaf'),('trust','الدفع عند الاستلام','','wallet'),('trust','توصيل لكل الولايات','','truck'),('trust','تغليف آمن ومحكم','','package'),
-            ('why','منتجات طبيعية مختارة','اختيارات بسيطة، ومكونات نعتز بها.','leaf'),('why','تغليف آمن ومحكم','عناية بكل عبوة، حتى تصل إليك.','package'),('why','توصيل إلى بابك','اختر التوصيل للمنزل أو المكتب.','truck'),('why','نحن هنا من أجلك','نجيب عن أسئلتك ونساعدك في الاختيار.','flower'),
-            ('about','من مصدر نعرفه','نهتم بأصل المنتجات وتفاصيلها.','leaf'),('about','العناية في كل مرحلة','الحفظ والتعبئة جزء من تجربتك.','package'),('about','هوية من أرضنا','تلهمنا الطبيعة الجزائرية بتنوعها.','heart')]
+        values=[('trust','منتجات طبيعية','','leaf'),('trust','الدفع عند الاستلام','','wallet'),('trust','توصيل لكل الولايات','','truck'),('trust','تغليف محكم','','package'),
+            ('why','مكوّنات الخلطات','اقرأ وصف الخلطة لمعرفة ما أُضيف إلى العسل.','leaf'),('why','حجم العبوة','اختر الوزن من صفحة المنتج لترى سعر العبوة.','package'),('why','خيارات التوصيل','استلم طلبك في المنزل أو من مكتب التوصيل.','truck'),('why','تكلفة التوصيل','اختر ولايتك لمعرفة التكلفة قبل تأكيد الطلب.','flower'),
+            ('about','أنواع العسل','نوضّح الفرق بين الأنواع من حيث الطعم والرائحة.','leaf'),('about','العبوات','يمكنك تجربة وزن صغير قبل شراء عبوة أكبر.','package'),('about','المساعدة في الاختيار','راسلنا على واتساب لنساعِدك في اختيار النوع المناسب لك.','heart')]
         for index,(group,title,body,icon) in enumerate(values): m.ValueItem.objects.get_or_create(group=group,title=title,defaults={'body':body,'icon':icon,'sort_order':index})
         for index,f in enumerate(data['faqs']):
             f['answer']=f['answer'].replace('تتضمن النسخة التجريبية خيارات توصيل إلى 58 ولاية، للمنزل أو مكتب التوصيل. تُراجع التغطية والأسعار مع المتجر قبل الإطلاق.','تظهر الولايات المتاحة وأسعار التوصيل عند إتمام الطلب. اختر التوصيل للمنزل أو مكتب التوصيل.')

@@ -1,5 +1,43 @@
 {% extends "admin/base.html" %}
-{% load static %}
-{% block title %}{{ title }} | خليتي{% endblock %}
-{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/store.css' %}">{% endblock %}
-{% block branding %}<div id="site-name"><a href="{% url 'admin:index' %}">⬡ خليتي <span>إدارة المتجر</span></a></div>{% endblock %}
+{% load i18n static %}
+{% block title %}{{ title }} | {{ merchant_brand|default:"خليتي" }}{% endblock %}
+{% block bodyclass %}{{ block.super }} {% if has_permission %}merchant-admin{% else %}merchant-public{% endif %}{% endblock %}
+{% block dark-mode-vars %}{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/store.css' %}">{% endblock %}
+{% block extrastyle %}{{ block.super }}{% endblock %}
+{% block content_title %}
+  {% if cl and opts.app_label == 'store' %}
+    <h1>{{ opts.verbose_name_plural|capfirst }}</h1>
+  {% else %}
+    {{ block.super }}
+  {% endif %}
+{% endblock %}
+{% block header %}
+{% if has_permission %}
+<aside class="merchant-sidebar" id="merchant-navigation" aria-label="قائمة الإدارة">
+  <a href="{% url 'admin:index' %}" class="merchant-brand">{% include 'admin/merchant_mark.html' %}<span>{{ merchant_brand }}<small>إدارة المتجر</small></span></a>
+  <button type="button" class="m-icon-button sidebar-close" data-menu-close aria-label="إغلاق القائمة">{% include 'admin/icon.html' with name='close' %}</button>
+  <div class="merchant-nav-scroll">
+    <a href="{% url 'admin:index' %}" class="merchant-nav-link {% if merchant_home %}is-active{% endif %}" {% if merchant_home %}aria-current="page"{% endif %}>{% include 'admin/icon.html' with name='grid' %}<span>نظرة عامة</span></a>
+    {% for group in merchant_navigation %}
+    <details class="merchant-nav-group"><summary>{{ group.label }}{% include 'admin/icon.html' with name='chevron' %}</summary>
+      {% for link in group.items %}<a href="{{ link.url }}" class="merchant-nav-link {% if link.active %}is-active{% endif %}" {% if link.active %}aria-current="page"{% endif %}>{% include 'admin/icon.html' with name=link.icon %}<span>{{ link.label }}</span>{% if link.icon == 'messages' and merchant_unread %}<b class="nav-count">{{ merchant_unread }}</b>{% endif %}</a>{% endfor %}
+    </details>{% endfor %}
+  </div>
+  <div class="merchant-sidebar-footer"><a class="store-preview-link" href="{{ merchant_store_url }}" target="_blank" rel="noopener">{% include 'admin/icon.html' with name='external' %}<span>زيارة المتجر</span></a></div>
+</aside>
+<button class="merchant-overlay" type="button" data-menu-close tabindex="-1" aria-label="إغلاق القائمة"></button>
+<header id="header" class="merchant-topbar">
+  <div class="merchant-topbar-start"><button type="button" class="m-icon-button menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="merchant-navigation" aria-label="فتح قائمة الإدارة">{% include 'admin/icon.html' with name='menu' %}</button><span class="topbar-caption">مساحة العمل</span><span class="topbar-divider">/</span><strong>{% if opts %}{{ opts.verbose_name_plural }}{% else %}لوحة التحكم{% endif %}</strong></div>
+  <div class="merchant-topbar-end">
+    {% if perms.store.view_order %}<button type="button" class="m-icon-button order-search-toggle" aria-label="البحث في الطلبات" aria-expanded="false" aria-controls="order-search">{% include 'admin/icon.html' with name='search' %}</button>
+    <form class="merchant-global-search" role="search" id="order-search" action="{% url 'admin:store_order_changelist' %}" method="get">{% include 'admin/icon.html' with name='search' %}<input type="search" name="q" placeholder="رقم الطلب، الاسم أو الهاتف" enterkeyhint="search" aria-keyshortcuts="/" aria-label="البحث في الطلبات"><kbd aria-hidden="true">/</kbd></form>{% endif %}
+    {% if perms.store.view_contactmessage %}<a class="m-icon-button inbox-link" href="{% url 'admin:store_contactmessage_changelist' %}?is_read__exact=0" aria-label="الرسائل غير المقروءة">{% include 'admin/icon.html' with name='messages' %}{% if merchant_unread %}<span class="inbox-dot"></span>{% endif %}</a>{% endif %}
+    <details class="merchant-account"><summary aria-label="حساب {{ user.get_username }}"><span class="account-avatar">{{ user.get_username|slice:':1'|upper }}</span><span class="account-text"><strong>{% firstof user.get_short_name user.get_username %}</strong><small>{% if user.is_superuser %}مدير المتجر{% else %}فريق المتجر{% endif %}</small></span>{% include 'admin/icon.html' with name='chevron' %}</summary><div class="account-popover"><a href="{% url 'admin:password_change' %}">{% include 'admin/icon.html' with name='lock' %}تغيير كلمة المرور</a><form method="post" action="{% url 'admin:logout' %}">{% csrf_token %}<button type="submit">{% include 'admin/icon.html' with name='logout' %}تسجيل الخروج</button></form></div></details>
+  </div>
+</header>
+{% else %}<header id="header" class="public-header"><a class="merchant-brand" href="{% url 'admin:index' %}">{% include 'admin/merchant_mark.html' %}<span>{{ merchant_brand|default:'خليتي' }}<small>إدارة المتجر</small></span></a></header>{% endif %}
+{% endblock %}
+{% block nav-sidebar %}{% endblock %}
+{% block footer %}<span class="merchant-footer">{{ merchant_brand|default:'خليتي' }} <span>·</span> إدارة المتجر</span>{% endblock %}
+{% block extrabody %}{{ block.super }}{% include 'admin/icons.html' %}<script src="{% static 'admin/store.js' %}" defer></script>{% endblock %}

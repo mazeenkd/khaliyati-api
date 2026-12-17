@@ -1,0 +1,36 @@
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block bodyclass %}{{ block.super }} login merchant-login{% endblock %}
+{% block header %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
+{% block content_title %}{% endblock %}
+{% block footer %}{% endblock %}
+{% block content %}
+<div class="merchant-login-layout">
+  <section class="login-story">
+    <a class="merchant-brand" href="{{ merchant_store_url }}">
+      {% include 'admin/merchant_mark.html' %}
+      <span>{{ merchant_brand|default:'خليتي' }}<small>إدارة المتجر</small></span>
+    </a>
+    <div class="login-story-copy">
+      <span class="login-eyebrow">لوحة التحكم</span>
+      <h1>من أول طلب<br>إلى باب العميل.</h1>
+      <p>تابع الطلبات، حدّث المخزون، ونظّم منتجات متجرك.</p>
+    </div>
+    <div class="login-orbit orbit-one"></div>
+    <div class="login-orbit orbit-two"></div>
+  </section>
+  <section class="login-form-panel">
+    <div class="login-form-inner">
+      <div class="login-mobile-brand">{% include 'admin/merchant_mark.html' %} {{ merchant_brand|default:'خليتي' }}</div>
+      <h2>تسجيل الدخول</h2>
+      <p class="login-description">استخدم حساب فريق المتجر للمتابعة إلى لوحة التحكم.</p>
+      {% if form.non_field_errors %}<div class="errornote" role="alert">{{ form.non_field_errors }}</div>{% endif %}{% if user.is_authenticated %}<p class="errornote">هذا الحساب لا يملك صلاحية الدخول إلى الإدارة. استخدم حساب فريق المتجر.</p>{% endif %}<form action="{{ app_path }}" method="post" id="login-form">{% csrf_token %}<div class="form-row"><label for="id_username">اسم المستخدم</label>{{ form.username.errors }}{{ form.username }}</div>
+      <div class="form-row"><label for="id_password">كلمة المرور</label>{{ form.password.errors }}<div class="login-password">{{ form.password }}<button class="password-toggle" type="button" data-password-toggle aria-label="إظهار كلمة المرور">إظهار</button></div><input type="hidden" name="next" value="{{ next }}"></div>
+      <div class="submit-row"><input type="submit" value="الدخول إلى لوحة التحكم"><span aria-hidden="true">←</span></div>
+      </form>
+      <a class="login-back-link" href="{{ merchant_store_url }}">العودة إلى المتجر{% include 'admin/icon.html' with name='arrow' %}</a>
+    </div>
+  </section>
+</div>
+{% endblock %}

@@ -8,19 +8,29 @@ from django.utils.html import format_html
 from . import models as m
 from .services import ALLOWED_TRANSITIONS, transition_order
 
+from .dashboard import navigation_context, overview_context
+
 class Dashboard(admin.AdminSite):
-    site_header='خليتي | إدارة المتجر'
-    site_title='لوحة إدارة خليتي'
-    index_title='نظرة عامة'
-    index_template='admin/store_index.html'
-    def index(self,request,extra_context=None):
-        context=extra_context or {}
-        if request.user.has_perm('store.view_order'):
-            context['metrics']={'orders':m.Order.objects.count(),'pending':m.Order.objects.filter(status='pending').count(),
-                'revenue':m.Order.objects.filter(is_paid=True).exclude(status='cancelled').aggregate(total=Sum('total'))['total'] or 0,
-                'low_stock':m.ProductVariant.objects.filter(is_active=True,stock_quantity__lte=5).count()}
-            context['recent_orders']=m.Order.objects.select_related('wilaya')[:8]
-        return super().index(request,extra_context=context)
+    site_header = 'خليتي | إدارة المتجر'
+    site_title = 'لوحة إدارة خليتي'
+    index_title = 'نظرة عامة'
+    index_template = 'admin/store_index.html'
+    enable_nav_sidebar = False
+
+    def each_context(self, request):
+        context = super().each_context(request)
+        if self.has_permission(request):
+            context.update(navigation_context(request, context['available_apps']))
+        else:
+            from django.conf import settings
+            context['merchant_brand'] = m.SiteSettings.objects.values_list('brand_name', flat=True).first() or 'خليتي'
+            context['merchant_store_url'] = settings.FRONTEND_URL
+        return context
+
+    def index(self, request, extra_context=None):
+        context = overview_context(request)
+        context.update(extra_context or {})
+        return super().index(request, extra_context=context)
 
 dashboard=Dashboard(name='admin')
 dashboard.register(User,UserAdmin)
@@ -46,7 +56,29 @@ class AttributeInline(admin.TabularInline):
     model=m.ProductAttribute
     extra=0
 class ProductAdmin(ThemedAdmin):
-    list_display=['name','category','type','is_active','is_best_seller','is_featured','sort_order']
+    fieldsets = [
+        ('المعلومات الأساسية', {'fields': [('name', 'slug'), ('category', 'type')]}),
+        ('الوصف والمحتوى', {'fields': ['short_description', 'description']}),
+        ('العرض والنشر', {'fields': [('is_active', 'is_best_seller', 'is_featured'), 'tags', 'sort_order']}),
+    ]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related('category').prefetch_related('images')
+
+    @admin.display(description='المنتج', ordering='name')
+    def product_title(self, obj):
+        from django.conf import settings
+        image = next((image for image in obj.images.all() if image.is_primary), None)
+        image = image or next(iter(obj.images.all()), None)
+        url = ''
+        if image:
+            url = image.image.url if image.image else image.image_url
+            if not image.image and url.startswith('/'):
+                url = settings.FRONTEND_URL + url
+        thumbnail = format_html('<img src="{}" alt="" loading="lazy">', url) if url else format_html('<span class="table-product-placeholder">{}</span>', '⬡')
+        return format_html('<span class="table-product">{}<span><strong>{}</strong><small>{}</small></span></span>', thumbnail, obj.name, obj.category.name)
+
+    list_display=['product_title','category','type','is_active','is_best_seller','is_featured','sort_order']
     list_editable=['is_active','is_best_seller','is_featured','sort_order']
     list_filter=['category','type','is_active','is_best_seller']
     search_fields=['name','slug','variants__sku']
@@ -79,6 +111,13 @@ class WilayaAdmin(ThemedAdmin):
     list_per_page=100
 
 class SiteSettingsAdmin(ThemedAdmin):
+    def get_form(self, request, obj=None, **kwargs):
+        form = super().get_form(request, obj, **kwargs)
+        for name in ['primary_color', 'accent_color', 'background_color']:
+            if name in form.base_fields:
+                form.base_fields[name].widget = forms.TextInput(attrs={'type': 'color'})
+        return form
+
     fieldsets=[('هوية المتجر',{'fields':['brand_name','tagline','logo','primary_color','accent_color','background_color']}),
         ('التواصل',{'fields':['phone','whatsapp','email','instagram','facebook','working_hours']}),
         ('الواجهة الرئيسية',{'fields':['announcement','hero_eyebrow','hero_title','hero_highlight','hero_description','hero_image','hero_image_url','hero_cta_label','hero_cta_url']}),
@@ -140,8 +179,19 @@ class OrderForm(forms.ModelForm):
         return value
 
 class OrderAdmin(ThemedAdmin):
+    fieldsets = [
+        ('متابعة الطلب', {'fields': [('status', 'is_paid'), 'admin_notes']}),
+        ('بيانات العميل والتوصيل', {'fields': ['number', ('first_name', 'last_name'), 'phone', ('wilaya', 'wilaya_name'), ('commune', 'delivery_method'), 'address', 'notes']}),
+        ('ملخص المبلغ', {'fields': [('subtotal', 'shipping'), ('discount', 'total')]}),
+        ('سجل الطلب', {'fields': [('created_at', 'updated_at')], 'classes': ['collapse']}),
+    ]
+
+    @admin.display(description='الحالة', ordering='status')
+    def status_badge(self, obj):
+        return format_html('<span class="m-status status-{}"><i></i>{}</span>', obj.status, obj.get_status_display())
+
     form=OrderForm
-    list_display=['number','customer','phone','wilaya','total','status','is_paid','created_at']
+    list_display=['number','customer','phone','wilaya','total','status_badge','is_paid','created_at']
     list_filter=['status','is_paid','delivery_method','wilaya','created_at']
     search_fields=['number','phone','first_name','last_name']
     readonly_fields=['number','first_name','last_name','phone','wilaya','wilaya_name','commune','address','delivery_method','notes',

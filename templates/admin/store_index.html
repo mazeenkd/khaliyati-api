@@ -1,8 +1,157 @@
-{% extends "admin/index.html" %}
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+{% block bodyclass %}{{ block.super }} dashboard merchant-overview{% endblock %}
+{% block content_title %}{% endblock %}
+{% block nav-breadcrumbs %}{% endblock %}
 {% block content %}
-{% if metrics %}
-<div class="metrics"><a href="{% url 'admin:store_order_changelist' %}"><small>كل الطلبات</small><strong>{{ metrics.orders }}</strong></a><a href="{% url 'admin:store_order_changelist' %}?status__exact=pending"><small>طلبات جديدة</small><strong>{{ metrics.pending }}</strong></a><div><small>المبالغ المستلمة</small><strong>{{ metrics.revenue }} دج</strong></div><a href="{% url 'admin:store_productvariant_changelist' %}"><small>خيارات بمخزون منخفض (≤ 5)</small><strong>{{ metrics.low_stock }}</strong></a></div>
-<div class="module"><h2>أحدث الطلبات</h2><table style="width:100%"><thead><tr><th>الطلب</th><th>العميل</th><th>الولاية</th><th>المجموع</th><th>الحالة</th></tr></thead><tbody>{% for order in recent_orders %}<tr><td><a href="{% url 'admin:store_order_change' order.pk %}">{{ order.number }}</a></td><td>{{ order.first_name }} {{ order.last_name }}</td><td>{{ order.wilaya_name }}</td><td>{{ order.total }} دج</td><td>{{ order.get_status_display }}</td></tr>{% empty %}<tr><td colspan="5">ستظهر الطلبات هنا بمجرد إتمام عملية شراء من الموقع.</td></tr>{% endfor %}</tbody></table></div>
+
+<div class="overview-heading">
+  <div>
+    <span class="m-eyebrow">{% now 'l، j F Y' %}</span>
+    <h1>نظرة عامة</h1>
+  </div>
+  <div class="overview-actions">
+    <a href="{{ merchant_store_url }}" class="m-button m-button-secondary" target="_blank" rel="noopener">
+      {% include 'admin/icon.html' with name='external' %}عرض المتجر
+    </a>
+    {% if perms.store.add_product %}
+      <a class="m-button" href="{% url 'admin:store_product_add' %}">
+        {% include 'admin/icon.html' with name='plus' %}إضافة منتج
+      </a>
+    {% endif %}
+  </div>
+</div>
+{% if merchant_metrics %}
+<div class="merchant-metrics">
+  {% for metric in merchant_metrics %}
+  <a class="metric-card" href="{{ metric.url }}">
+    <div class="metric-card-top">
+      <span>{{ metric.label }}</span>
+      <span class="metric-icon tone-{{ metric.tone }}">{% include 'admin/icon.html' with name=metric.icon %}</span>
+    </div>
+    <strong class="metric-number">
+      <bdi>{{ metric.value|floatformat:'0g' }}</bdi>{% if metric.currency %}<small>دج</small>{% endif %}
+    </strong>
+    <div class="metric-caption"><span>{{ metric.caption }}</span>{% include 'admin/icon.html' with name='arrow' %}</div>
+  </a>
+  {% endfor %}
+</div>
 {% endif %}
-{{ block.super }}
+
+{% if merchant_recent_orders is not None or merchant_low_count is not None %}
+<div class="overview-main-grid">
+  {% if merchant_recent_orders is not None %}
+  <section class="m-panel recent-orders-panel">
+    <div class="panel-heading">
+      <h2>أحدث الطلبات</h2>
+      <a class="panel-link" href="{% url 'admin:store_order_changelist' %}">عرض الكل{% include 'admin/icon.html' with name='arrow' %}</a>
+    </div>
+    {% if merchant_recent_orders %}
+    <div class="order-line order-labels" aria-hidden="true">
+      <span>الطلب</span><span>العميل</span><span>الحالة</span><span>الإجمالي</span><span>التاريخ</span>
+    </div>
+    {% endif %}
+    {% for order in merchant_recent_orders %}
+    <a class="order-line" href="{% url 'admin:store_order_change' order.pk %}">
+      <bdi class="order-reference">{{ order.number }}</bdi>
+      <span class="table-customer">
+        <strong>{{ order.first_name }} {{ order.last_name }}</strong>
+        <small>{{ order.wilaya_name }}</small>
+      </span>
+      <span class="m-status status-{{ order.status }}"><i></i>{{ order.get_status_display }}</span>
+      <span class="table-amount"><bdi>{{ order.total|floatformat:'0g' }}</bdi> دج</span>
+      <time datetime="{{ order.created_at|date:'c' }}">{{ order.created_at|date:'d M' }} <small>{{ order.created_at|time:'H:i' }}</small></time>
+      {% include 'admin/icon.html' with name='arrow' %}
+    </a>
+    {% empty %}
+    <div class="m-empty-state">
+      {% include 'admin/icon.html' with name='orders' %}
+      <strong>لا توجد طلبات بعد</strong>
+      <p>ستظهر الطلبات الجديدة هنا فور وصولها.</p>
+    </div>
+    {% endfor %}
+  </section>
+  {% endif %}
+  {% if merchant_low_count is not None %}
+  <section class="m-panel stock-panel">
+    <div class="panel-heading">
+      <h2>تنبيهات المخزون</h2>
+      {% if merchant_low_count %}<span class="stock-counter">{{ merchant_low_count }}</span>{% endif %}
+    </div>
+    <div class="stock-items">
+      {% for variant in merchant_low_stock %}
+      <a href="{% url 'admin:store_productvariant_change' variant.pk %}">
+        <span class="stock-item-icon">{% include 'admin/icon.html' with name='box' %}</span>
+        <span class="stock-item-name">
+          <strong>{{ variant.product.name }}</strong>
+          <small>{% firstof variant.label variant.sku %}</small>
+        </span>
+        <span class="stock-quantity {% if not variant.stock_quantity %}is-empty{% endif %}">
+          {% if variant.stock_quantity %}{{ variant.stock_quantity }}<small>متبقي</small>{% else %}نفد{% endif %}
+        </span>
+      </a>
+      {% empty %}
+      <div class="m-empty-state compact">
+        {% include 'admin/icon.html' with name='check' %}
+        <strong>لا توجد تنبيهات</strong><p>يظهر التنبيه عند بقاء ٥ قطع أو أقل.</p>
+      </div>
+      {% endfor %}
+    </div>
+    <a class="stock-footer-link" href="{% url 'admin:store_productvariant_changelist' %}">إدارة المخزون{% include 'admin/icon.html' with name='arrow' %}</a>
+  </section>
+  {% endif %}
+</div>
+{% endif %}
+
+{% if merchant_chart %}
+<div class="overview-chart-grid">
+  <section class="m-panel chart-panel">
+    <div class="panel-heading">
+      <h2>حركة الطلبات</h2>
+      <span class="period-chip">{% include 'admin/icon.html' with name='clock' %}آخر ٧ أيام</span>
+    </div>
+    <div class="chart-summary"><strong>{{ merchant_period_orders }}</strong><span>إجمالي الطلبات خلال الفترة</span></div>
+    <div class="merchant-chart">
+      <div class="chart-gridlines"><i></i><i></i><i></i><i></i></div>
+      {% for day in merchant_chart %}
+      <div class="chart-day {% if day.today %}is-today{% endif %}" title="{{ day.day|date:'Y-m-d' }} — {{ day.count }}">
+        <div class="chart-column">
+          <span class="chart-value">{{ day.count }}</span>
+          <div class="chart-bar" style="height:{{ day.height }}%"></div>
+        </div>
+        <span class="chart-day-label">{{ day.day|date:'D' }}</span>
+        <small>{{ day.day|date:'j' }}</small>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="m-panel status-panel">
+    <div class="panel-heading"><h2>حالات الطلبات</h2><span class="panel-icon">{% include 'admin/icon.html' with name='layers' %}</span></div>
+    <div class="status-distribution">
+      {% for status in merchant_statuses %}
+      <a href="{% url 'admin:store_order_changelist' %}?status__exact={{ status.key }}">
+        <div><span class="status-dot status-dot-{{ status.key }}"></span><span>{{ status.label }}</span><strong>{{ status.count }}</strong></div>
+        <div class="status-track"><span class="status-fill-{{ status.key }}" style="width:{{ status.percent }}%"></span></div>
+      </a>
+      {% endfor %}
+    </div>
+  </section>
+</div>
+{% endif %}
+
+{% if perms.store.view_sitesettings or perms.store.view_contentsection or perms.store.view_wilaya %}
+<div class="quick-access-heading"><h2>إعدادات سريعة</h2></div>
+<div class="merchant-quick-access">
+  {% if perms.store.view_sitesettings %}<a href="{% url 'admin:store_sitesettings_changelist' %}"><span class="quick-access-icon tone-green">{% include 'admin/icon.html' with name='settings' %}</span><div><strong>هوية المتجر</strong><p>العلامة، الألوان وبيانات التواصل</p></div>{% include 'admin/icon.html' with name='arrow' %}</a>{% endif %}
+  {% if perms.store.view_contentsection %}<a href="{% url 'admin:store_contentsection_changelist' %}"><span class="quick-access-icon tone-violet">{% include 'admin/icon.html' with name='layout' %}</span><div><strong>الموقع والمحتوى</strong><p>الواجهة، الأقسام ونصوص الصفحات</p></div>{% include 'admin/icon.html' with name='arrow' %}</a>{% endif %}
+  {% if perms.store.view_wilaya %}<a href="{% url 'admin:store_wilaya_changelist' %}"><span class="quick-access-icon tone-blue">{% include 'admin/icon.html' with name='truck' %}</span><div><strong>إعدادات التوصيل</strong><p>الولايات وأسعار الشحن</p></div>{% include 'admin/icon.html' with name='arrow' %}</a>{% endif %}
+</div>
+{% endif %}
+{% if not merchant_metrics and merchant_low_count is None %}
+  <div class="m-panel m-empty-state">
+    {% include 'admin/icon.html' with name='shield' %}
+    <strong>مرحباً، {% firstof user.get_short_name user.get_username %}</strong>
+    <p>استخدم القائمة للوصول إلى الأقسام المتاحة لحسابك.</p>
+  </div>
+{% endif %}
 {% endblock %}
