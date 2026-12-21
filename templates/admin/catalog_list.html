@@ -1,0 +1,60 @@
+{% extends "admin/change_list.html" %}
+{% load admin_list %}
+{% block responsive %}{{ block.super }}{% include "admin/catalog_assets.html" %}{% endblock %}
+{% block bodyclass %}{{ block.super }} catalog-list{% endblock %}
+{% block content_title %}
+  {% if opts.model_name == 'productvariant' %}<h1>المخزون والأسعار</h1>{% else %}{{ block.super }}{% endif %}
+{% endblock %}
+{% block object-tools-items %}
+  {% if opts.model_name == 'product' and perms.store.view_productvariant and not is_popup %}
+    <li><a class="stock-shortcut" href="{% url 'admin:store_productvariant_changelist' %}">{% include "admin/icon.html" with name="layers" %}المخزون</a></li>
+  {% endif %}
+  {% if opts.model_name == 'productvariant' and not is_popup %}
+    {% if perms.store.add_product %}
+      <li><a href="{% url 'admin:store_product_add' %}" class="addlink">إضافة منتج</a></li>
+    {% endif %}
+    {% if has_add_permission %}
+      <li><a class="stock-shortcut" href="{% url 'admin:store_productvariant_add' %}">إضافة حجم</a></li>
+    {% endif %}
+  {% else %}{{ block.super }}{% endif %}
+{% endblock %}
+{% block search %}
+  {{ block.super }}
+  {% for spec in cl.filter_specs %}
+    {% if spec.parameter_name == 'stock' %}{% admin_list_filter cl spec %}{% endif %}
+  {% endfor %}
+{% endblock %}
+{% block filters %}
+  {% if cl.has_filters %}
+    <nav id="changelist-filter" aria-label="تصفية النتائج">
+      <h2>تصفية النتائج</h2>
+      {% if cl.has_active_filters %}
+        <div id="changelist-filter-extra-actions"><a href="{{ cl.clear_all_filters_qs }}">مسح الفلاتر</a></div>
+      {% endif %}
+      {% for spec in cl.filter_specs %}
+        {% if spec.parameter_name != 'stock' %}{% admin_list_filter cl spec %}{% endif %}
+      {% endfor %}
+    </nav>
+  {% endif %}
+{% endblock %}
+{% block result_list %}
+  {% if not cl.result_count %}
+    <div class="catalog-empty">
+      {% include "admin/icon.html" with name="box" %}
+      {% if cl.query or cl.has_active_filters %}
+        لا توجد نتائج مطابقة
+        <a href="?">عرض الكل</a>
+      {% else %}لا توجد عناصر بعد{% endif %}
+    </div>
+  {% endif %}
+  {{ block.super }}
+{% endblock %}
+{% block pagination %}
+  {{ block.super }}
+  {% if cl.formset and cl.result_count %}
+    <div class="catalog-save" hidden>
+      <span role="status"></span>
+      <button type="submit" class="m-button" name="_save" value="1">{% include "admin/icon.html" with name="check" %}حفظ التعديلات</button>
+    </div>
+  {% endif %}
+{% endblock %}

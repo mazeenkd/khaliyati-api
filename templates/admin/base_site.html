@@ -3,7 +3,7 @@
 {% block title %}{{ title }} | {{ merchant_brand|default:"خليتي" }}{% endblock %}
 {% block bodyclass %}{{ block.super }} {% if has_permission %}merchant-admin{% else %}merchant-public{% endif %}{% endblock %}
 {% block dark-mode-vars %}{% endblock %}
-{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/store.css' %}">{% endblock %}
+{% block responsive %}{{ block.super }}<link rel="stylesheet" href="{% static 'admin/store.css' %}?v=20261221-4">{% endblock %}
 {% block extrastyle %}{{ block.super }}{% endblock %}
 {% block content_title %}
   {% if cl and opts.app_label == 'store' %}
@@ -15,7 +15,7 @@
 {% block header %}
 {% if has_permission %}
 <aside class="merchant-sidebar" id="merchant-navigation" aria-label="قائمة الإدارة">
-  <a href="{% url 'admin:index' %}" class="merchant-brand">{% include 'admin/merchant_mark.html' %}<span>{{ merchant_brand }}<small>إدارة المتجر</small></span></a>
+  <a href="{% url 'admin:index' %}" class="merchant-brand sidebar-logo" aria-label="{{ merchant_brand }} — الرئيسية">{% include 'admin/merchant_mark.html' %}</a>
   <button type="button" class="m-icon-button sidebar-close" data-menu-close aria-label="إغلاق القائمة">{% include 'admin/icon.html' with name='close' %}</button>
   <div class="merchant-nav-scroll">
     <a href="{% url 'admin:index' %}" class="merchant-nav-link {% if merchant_home %}is-active{% endif %}" {% if merchant_home %}aria-current="page"{% endif %}>{% include 'admin/icon.html' with name='grid' %}<span>نظرة عامة</span></a>
@@ -40,4 +40,4 @@
 {% endblock %}
 {% block nav-sidebar %}{% endblock %}
 {% block footer %}<span class="merchant-footer">{{ merchant_brand|default:'خليتي' }} <span>·</span> إدارة المتجر</span>{% endblock %}
-{% block extrabody %}{{ block.super }}{% include 'admin/icons.html' %}<script src="{% static 'admin/store.js' %}" defer></script>{% endblock %}
+{% block extrabody %}{{ block.super }}{% include 'admin/icons.html' %}<script src="{% static 'admin/store.js' %}?v=2" defer></script>{% endblock %}

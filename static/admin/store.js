@@ -86,28 +86,6 @@
     setExpanded(false);
   }
 
-  // Keep labels beside editable controls when a table row becomes a phone card.
-  const productTable = document.querySelector(".model-product #result_list");
-  if (productTable) {
-    for (const cell of productTable.querySelectorAll(
-      "tbody td[class^=field-]",
-    )) {
-      const title =
-        productTable.tHead?.rows[0]?.cells[cell.cellIndex]?.querySelector(
-          ".text",
-        )?.textContent;
-      if (!title) continue;
-      const label = document.createElement("span");
-      label.className = "mobile-field-label";
-      label.textContent = title.trim();
-      cell.prepend(label);
-      const input = cell.querySelector("input:not([type=hidden])");
-      if (input && !input.hasAttribute("aria-label"))
-        input.setAttribute("aria-label", title.trim());
-    }
-    productTable.classList.add("labelled-cells");
-  }
-
   const sidebar = document.getElementById("merchant-navigation");
   const toggle = document.querySelector("[data-menu-toggle]");
   if (!sidebar || !toggle) return;

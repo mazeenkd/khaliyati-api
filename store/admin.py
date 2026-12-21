@@ -1,14 +1,20 @@
+from urllib.parse import urlencode
+
 from django import forms
-from django.contrib import admin, messages
+from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin, GroupAdmin
 from django.contrib.auth.models import User, Group
 from django.core.exceptions import ValidationError
-from django.db.models import Count, Sum, F
+from django.db import transaction
+from django.urls import reverse
 from django.utils.html import format_html
 from . import models as m
-from .services import ALLOWED_TRANSITIONS, transition_order
+from .services import ALLOWED_TRANSITIONS, label_for, transition_order
+from .catalog_forms import (
+    CategoryForm, ImageForm, PackForm, ProductForm, VariantForm, VariantInlineFormSet,
+)
 
-from .dashboard import navigation_context, overview_context
+from .dashboard import branding_context, navigation_context, overview_context
 
 class Dashboard(admin.AdminSite):
     site_header = 'خليتي | إدارة المتجر'
@@ -19,12 +25,9 @@ class Dashboard(admin.AdminSite):
 
     def each_context(self, request):
         context = super().each_context(request)
+        context.update(branding_context())
         if self.has_permission(request):
             context.update(navigation_context(request, context['available_apps']))
-        else:
-            from django.conf import settings
-            context['merchant_brand'] = m.SiteSettings.objects.values_list('brand_name', flat=True).first() or 'خليتي'
-            context['merchant_store_url'] = settings.FRONTEND_URL
         return context
 
     def index(self, request, extra_context=None):
@@ -39,69 +42,251 @@ dashboard.register(Group,GroupAdmin)
 class ThemedAdmin(admin.ModelAdmin):
     class Media: css={'all':('admin/store.css',)}
 
-class CategoryAdmin(ThemedAdmin):
-    list_display=['name','slug','is_active','sort_order']
-    list_editable=['is_active','sort_order']
-    search_fields=['name','slug']
-    prepopulated_fields={'slug':('name',)}
-    list_filter=['is_active']
+class CatalogAdmin(ThemedAdmin):
+    change_form_template = 'admin/catalog_form.html'
+    change_list_template = 'admin/catalog_list.html'
+    list_per_page = 25
 
-class ImageInline(admin.TabularInline):
-    model=m.ProductImage
-    extra=1
-class VariantInline(admin.TabularInline):
-    model=m.ProductVariant
-    extra=1
-class AttributeInline(admin.TabularInline):
-    model=m.ProductAttribute
-    extra=0
-class ProductAdmin(ThemedAdmin):
+    def formfield_for_dbfield(self, db_field, request, **kwargs):
+        field = super().formfield_for_dbfield(db_field, request, **kwargs)
+        if db_field.name in ('category', 'product') and field:
+            # Keep quick creation alongside the picker.
+            field.widget.can_change_related = False
+            field.widget.can_view_related = False
+            field.widget.can_delete_related = False
+        return field
+
+
+class CategoryAdmin(CatalogAdmin):
+    form = CategoryForm
     fieldsets = [
-        ('المعلومات الأساسية', {'fields': [('name', 'slug'), ('category', 'type')]}),
-        ('الوصف والمحتوى', {'fields': ['short_description', 'description']}),
-        ('العرض والنشر', {'fields': [('is_active', 'is_best_seller', 'is_featured'), 'tags', 'sort_order']}),
+        ('بيانات الفئة', {'fields': ['name', 'image', 'description', 'is_active']}),
+        ('إعدادات إضافية', {'fields': ['image_url', 'sort_order', 'slug'], 'classes': ['collapse']}),
+    ]
+    list_display = ['name', 'is_active', 'sort_order']
+    list_editable = ['is_active', 'sort_order']
+    search_fields = ['name', 'slug']
+    list_filter = ['is_active']
+
+
+class ImageInline(admin.StackedInline):
+    model = m.ProductImage
+    form = ImageForm
+    verbose_name = 'صورة'
+    verbose_name_plural = 'صور المنتج'
+    fieldsets = [
+        (None, {'fields': ['image']}),
+        ('خيارات الصورة', {'fields': ['image_url', 'alt', ('is_primary', 'is_active'), 'sort_order'],
+                          'classes': ['collapse']}),
     ]
 
+    def get_extra(self, request, obj=None, **kwargs):
+        return 0 if obj and obj.images.exists() else 1
+
+
+variant_fields = [
+    (None, {'fields': [('price', 'stock_quantity'), ('size_value', 'size_unit')]}),
+    ('الخصم وتفاصيل الخيار', {'fields': ['compare_at_price', 'label', 'sku', ('is_active', 'is_default')],
+                              'classes': ['collapse']}),
+]
+
+
+class VariantInline(admin.StackedInline):
+    model = m.ProductVariant
+    form = VariantForm
+    formset = VariantInlineFormSet
+    verbose_name = 'خيار'
+    verbose_name_plural = 'السعر والمخزون'
+    fieldsets = variant_fields
+    extra = 0
+
+    def get_min_num(self, request, obj=None, **kwargs):
+        return 1 if self.has_add_permission(request, obj) else 0
+
+    def get_formset(self, request, obj=None, **kwargs):
+        return super().get_formset(request, obj, validate_min=True, **kwargs)
+
     def get_queryset(self, request):
-        return super().get_queryset(request).select_related('category').prefetch_related('images')
+        qs = super().get_queryset(request)
+        return qs.select_for_update() if request.method == 'POST' else qs
+
+
+class AttributeInline(admin.StackedInline):
+    model = m.ProductAttribute
+    extra = 0
+    classes = ['collapse']
+    fieldsets = [
+        (None, {'fields': ['label', 'value']}),
+        ('خيارات العرض', {'fields': ['is_active', 'sort_order'], 'classes': ['collapse']}),
+    ]
+
+
+def product_caption(product, subtitle):
+    from django.conf import settings
+    images = product.images.all()
+    image = next((item for item in images if item.is_primary), None) or next(iter(images), None)
+    url = ''
+    if image:
+        url = image.image.url if image.image else image.image_url
+        if not image.image and url.startswith('/'):
+            url = settings.FRONTEND_URL + url
+    if url:
+        thumbnail = format_html('<img src="{}" alt="" loading="lazy">', url)
+    else:
+        thumbnail = format_html('<span class="table-product-placeholder">{}</span>', '⬡')
+    return format_html(
+        '<span class="table-product">{}<span><strong>{}</strong><small>{}</small></span></span>',
+        thumbnail, product.name, subtitle,
+    )
+
+
+class ProductAdmin(CatalogAdmin):
+    form = ProductForm
+    fieldsets = [
+        ('بيانات المنتج', {'fields': [('name', 'category'), 'is_active']}),
+        ('الوصف وكلمات البحث', {'fields': ['short_description', 'description', 'tags'], 'classes': ['collapse']}),
+        ('العرض وإعدادات الرابط', {'fields': [('is_best_seller', 'is_featured'), 'sort_order', 'type', 'slug'],
+                                    'classes': ['collapse']}),
+    ]
+    list_display = ['product_title', 'is_active', 'is_best_seller', 'is_featured', 'sort_order']
+    list_editable = ['is_active', 'is_best_seller', 'is_featured', 'sort_order']
+    list_filter = ['category', 'is_active', 'is_best_seller', 'type']
+    search_fields = ['name', 'slug', 'variants__sku']
+    inlines = [VariantInline, ImageInline, AttributeInline]
+
+    def get_list_display(self, request):
+        if request.user.has_perm('store.view_productvariant') and '_popup' not in request.GET:
+            return ['product_title', 'inventory', *self.list_display[1:]]
+        return self.list_display
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related('category').prefetch_related('images', 'variants')
 
     @admin.display(description='المنتج', ordering='name')
     def product_title(self, obj):
-        from django.conf import settings
-        image = next((image for image in obj.images.all() if image.is_primary), None)
-        image = image or next(iter(obj.images.all()), None)
-        url = ''
-        if image:
-            url = image.image.url if image.image else image.image_url
-            if not image.image and url.startswith('/'):
-                url = settings.FRONTEND_URL + url
-        thumbnail = format_html('<img src="{}" alt="" loading="lazy">', url) if url else format_html('<span class="table-product-placeholder">{}</span>', '⬡')
-        return format_html('<span class="table-product">{}<span><strong>{}</strong><small>{}</small></span></span>', thumbnail, obj.name, obj.category.name)
+        return product_caption(obj, obj.category.name)
 
-    list_display=['product_title','category','type','is_active','is_best_seller','is_featured','sort_order']
-    list_editable=['is_active','is_best_seller','is_featured','sort_order']
-    list_filter=['category','type','is_active','is_best_seller']
-    search_fields=['name','slug','variants__sku']
-    prepopulated_fields={'slug':('name',)}
-    inlines=[VariantInline,ImageInline,AttributeInline]
-    save_on_top=True
+    @admin.display(description='المخزون')
+    def inventory(self, obj):
+        total = sum(v.stock_quantity for v in obj.variants.all() if v.is_active)
+        query = urlencode({'product__id__exact': obj.pk})
+        return format_html('<a class="stock-link" href="{}?{}">{}</a>',
+                           reverse('admin:store_productvariant_changelist'), query,
+                           f'{total} متوفر' if total else 'غير متوفر')
 
-class VariantAdmin(ThemedAdmin):
-    list_display=['sku','product','label','price','stock_quantity','is_active']
-    list_editable=['price','stock_quantity','is_active']
-    search_fields=['sku','product__name','label']
-    list_filter=['is_active','product__category']
-    autocomplete_fields=['product']
+    def save_formset(self, request, form, formset, change):
+        super().save_formset(request, form, formset, change)
+        if formset.model not in (m.ProductVariant, m.ProductImage):
+            return
+        if not (formset.new_objects or formset.changed_objects or formset.deleted_objects):
+            return
+        flag = 'is_default' if formset.model is m.ProductVariant else 'is_primary'
+        options = formset.model.objects.filter(product=form.instance)
+        selected = options.filter(is_active=True, **{flag: True}).first()
+        if not selected:
+            selected = options.filter(is_active=True).first()
+            if selected:
+                options.filter(**{flag: True}).update(**{flag: False})
+                options.filter(pk=selected.pk).update(**{flag: True})
 
-class PackItemInline(admin.TabularInline):
-    model=m.PackItem
-    extra=1
-class PackAdmin(ThemedAdmin):
-    list_display=['name','price','stock_quantity','is_active','sort_order']
-    list_editable=['price','stock_quantity','is_active','sort_order']
-    search_fields=['name','slug']
-    prepopulated_fields={'slug':('name',)}
-    inlines=[PackItemInline]
+
+class AvailabilityFilter(admin.SimpleListFilter):
+    title = 'المخزون'
+    parameter_name = 'stock'
+    template = 'admin/stock_filter.html'
+
+    def lookups(self, request, model_admin):
+        return [('empty', 'نفد'), ('low', 'من ١ إلى ٥'), ('ready', 'أكثر من ٥')]
+
+    def queryset(self, request, queryset):
+        if self.value() == 'empty':
+            return queryset.filter(stock_quantity=0)
+        if self.value() == 'low':
+            return queryset.filter(stock_quantity__range=(1, 5))
+        if self.value() == 'ready':
+            return queryset.filter(stock_quantity__gt=5)
+        return queryset
+
+
+class StockAdmin(CatalogAdmin):
+    # Read editable rows under the same transaction as the bulk save.
+    @transaction.atomic
+    def changelist_view(self, request, extra_context=None):
+        response = super().changelist_view(request, extra_context)
+        listing = getattr(response, 'context_data', {}).get('cl')
+        if listing and listing.formset and listing.formset.is_bound and any(listing.formset.errors):
+            # An order may move a row out of the selected stock filter.
+            # Keep each submitted form and error beside its own product.
+            objects = [form.instance for form in listing.formset.forms]
+            if all(obj.pk for obj in objects):
+                listing.result_list = objects
+                listing.result_count = len(objects)
+        return response
+
+    def _get_list_editable_queryset(self, request, prefix):
+        return super()._get_list_editable_queryset(request, prefix).select_for_update()
+
+    def get_queryset(self, request):
+        qs = super().get_queryset(request)
+        if request.method == 'POST' and request.resolver_match.url_name.endswith('_change'):
+            return qs.select_for_update()
+        return qs
+
+    def get_changelist_form(self, request, **kwargs):
+        return super().get_changelist_form(request, form=self.form, **kwargs)
+
+
+class VariantAdmin(StockAdmin):
+    form = VariantForm
+    list_display = ['option', 'price', 'stock_quantity', 'is_active']
+    list_editable = ['price', 'stock_quantity', 'is_active']
+    search_fields = ['sku', 'product__name', 'label']
+    list_filter = [AvailabilityFilter, 'is_active', 'product__category']
+    autocomplete_fields = ['product']
+    ordering = ['product__name', 'id']
+    fieldsets = [
+        ('المنتج', {'fields': ['product']}),
+        ('السعر والمخزون', variant_fields[0][1]),
+        variant_fields[1],
+    ]
+
+    def get_queryset(self, request):
+        return super().get_queryset(request).select_related('product').prefetch_related('product__images')
+
+    @admin.display(description='المنتج والحجم', ordering='product__name')
+    def option(self, obj):
+        return product_caption(obj.product, label_for(obj))
+
+    def save_model(self, request, obj, form, change):
+        if not change and obj.is_active and not obj.product.variants.filter(is_default=True).exists():
+            obj.is_default = True
+        super().save_model(request, obj, form, change)
+
+
+class PackItemInline(admin.StackedInline):
+    model = m.PackItem
+    extra = 0
+    verbose_name = 'منتج'
+    verbose_name_plural = 'محتويات الباقة'
+    fieldsets = [
+        (None, {'fields': [('name', 'quantity')]}),
+        ('خيارات العرض', {'fields': ['is_active', 'sort_order'], 'classes': ['collapse']}),
+    ]
+
+
+class PackAdmin(StockAdmin):
+    form = PackForm
+    list_display = ['name', 'price', 'stock_quantity', 'is_active', 'sort_order']
+    list_editable = ['price', 'stock_quantity', 'is_active', 'sort_order']
+    search_fields = ['name', 'slug']
+    list_filter = [AvailabilityFilter, 'is_active']
+    fieldsets = [
+        ('بيانات الباقة', {'fields': ['name', ('price', 'stock_quantity'), 'image', 'description', 'is_active']}),
+        ('الخصم وإعدادات العرض', {'fields': ['original_price', 'image_url', 'sort_order', 'slug'],
+                                  'classes': ['collapse']}),
+    ]
+    inlines = [PackItemInline]
+
 
 class WilayaAdmin(ThemedAdmin):
     list_display=['code','name','home_delivery_price','office_delivery_price','is_active']

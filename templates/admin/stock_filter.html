@@ -1,0 +1,5 @@
+<nav class="stock-tabs" aria-label="تصفية حسب الكمية">
+  {% for choice in choices %}
+    <a href="{{ choice.query_string|iriencode }}"{% if choice.selected %} aria-current="page"{% endif %}>{{ choice.display }}</a>
+  {% endfor %}
+</nav>

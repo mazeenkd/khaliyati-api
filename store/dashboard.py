@@ -5,6 +5,7 @@ from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
 from . import models as m
+from .services import label_for
 
 NAVIGATION = [
     ('المتجر', [
@@ -32,6 +33,15 @@ NAVIGATION = [
     ]),
 ]
 
+def branding_context():
+    site = m.SiteSettings.objects.only('brand_name', 'logo').first()
+    return {
+        'merchant_brand': site.brand_name if site else 'خليتي',
+        'merchant_logo': site.logo.url if site and site.logo else '',
+        'merchant_store_url': settings.FRONTEND_URL,
+    }
+
+
 def navigation_context(request, available_apps):
     models = {model['object_name'].lower(): model for app in available_apps for model in app['models']}
     sections = []
@@ -45,10 +55,7 @@ def navigation_context(request, available_apps):
             links.append({'label': name, 'url': url, 'icon': icon, 'active': request.path.startswith(url)})
         if links:
             sections.append({'label': label, 'items': links, 'expanded': label != 'الموقع والمحتوى' or any(i['active'] for i in links)})
-    site = m.SiteSettings.objects.only('brand_name').first()
     return {'merchant_navigation': sections,
-        'merchant_brand': site.brand_name if site else 'خليتي',
-        'merchant_store_url': settings.FRONTEND_URL,
         'merchant_home': request.path.rstrip('/') == '/admin',
         'merchant_unread': m.ContactMessage.objects.filter(is_read=False).count() if request.user.has_perm('store.view_contactmessage') else None,
     }
@@ -78,6 +85,8 @@ def overview_context(request):
         context.setdefault('merchant_metrics', []).append({'label':'منتجات منشورة','value':m.Product.objects.filter(is_active=True,category__is_active=True).count(),'caption':'جاهزة للعرض في المتجر','icon':'box','tone':'violet','url':'/admin/store/product/?is_active__exact=1'})
     if request.user.has_perm('store.view_productvariant'):
         low = m.ProductVariant.objects.filter(is_active=True,product__is_active=True,stock_quantity__lte=5).select_related('product').order_by('stock_quantity','id')
-        context['merchant_low_stock'] = low[:5]
+        context['merchant_low_stock'] = list(low[:5])
+        for variant in context['merchant_low_stock']:
+            variant.display_size = label_for(variant)
         context['merchant_low_count'] = low.count()
     return context

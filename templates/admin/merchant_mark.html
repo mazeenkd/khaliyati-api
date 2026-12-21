@@ -1,6 +1,10 @@
+{% if merchant_logo %}
+<img src="{{ merchant_logo }}" width="68" height="48" style="object-fit: contain; flex: none" alt="">
+{% else %}
 <svg class="merchant-brand-mark" aria-hidden="true" viewBox="0 0 44 50" fill="none">
   <path d="M22 2 41 13v24L22 48 3 37V13Z" stroke="currentColor" stroke-width="1.7"/>
   <path d="M22 10v30M11 16l22 18M33 16 11 34" stroke="currentColor" opacity=".4"/>
   <path d="M22 15s-8 10-8 15a8 8 0 0 0 16 0c0-5-8-15-8-15Z" fill="currentColor"/>
   <path d="M18 30c0 3 2 5 4 5" stroke="#fff8eb" stroke-width="1.6" stroke-linecap="round"/>
 </svg>
+{% endif %}

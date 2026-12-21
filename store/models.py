@@ -84,7 +84,7 @@ class ProductVariant(models.Model):
         constraints = [models.CheckConstraint(condition=Q(price__gte=0), name='variant_nonnegative_price'),
             models.UniqueConstraint(fields=['product'], condition=Q(is_default=True), name='one_default_variant')]
     def clean(self):
-        if self.compare_at_price is not None and self.compare_at_price < self.price:
+        if self.price is not None and self.compare_at_price is not None and self.compare_at_price < self.price:
             raise ValidationError({'compare_at_price': 'السعر السابق يجب ألا يقل عن السعر الحالي.'})
     def __str__(self): return f'{self.product.name} — {self.label or str(self.size_value) + " " + self.size_unit}'
 
@@ -109,7 +109,8 @@ class Pack(OrderedActive):
         verbose_name = 'باقة'
         verbose_name_plural = 'الباقات'
     def clean(self):
-        if self.original_price < self.price: raise ValidationError({'original_price': 'يجب ألا يقل عن سعر الباقة.'})
+        if self.original_price is not None and self.price is not None and self.original_price < self.price:
+            raise ValidationError({'original_price': 'يجب ألا يقل عن سعر الباقة.'})
     def __str__(self): return self.name
 
 class PackItem(OrderedActive):

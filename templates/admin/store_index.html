@@ -84,7 +84,7 @@
         <span class="stock-item-icon">{% include 'admin/icon.html' with name='box' %}</span>
         <span class="stock-item-name">
           <strong>{{ variant.product.name }}</strong>
-          <small>{% firstof variant.label variant.sku %}</small>
+          <small>{{ variant.display_size }}</small>
         </span>
         <span class="stock-quantity {% if not variant.stock_quantity %}is-empty{% endif %}">
           {% if variant.stock_quantity %}{{ variant.stock_quantity }}<small>متبقي</small>{% else %}نفد{% endif %}
