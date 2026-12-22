@@ -13,6 +13,7 @@
   {% endif %}
 {% endblock %}
 {% block header %}
+{% include 'admin/icons.html' %}<script src="{% static 'admin/store.js' %}?v=2" defer></script>
 {% if has_permission %}
 <aside class="merchant-sidebar" id="merchant-navigation" aria-label="قائمة الإدارة">
   <a href="{% url 'admin:index' %}" class="merchant-brand sidebar-logo" aria-label="{{ merchant_brand }} — الرئيسية">{% include 'admin/merchant_mark.html' %}</a>
@@ -40,4 +41,3 @@
 {% endblock %}
 {% block nav-sidebar %}{% endblock %}
 {% block footer %}<span class="merchant-footer">{{ merchant_brand|default:'خليتي' }} <span>·</span> إدارة المتجر</span>{% endblock %}
-{% block extrabody %}{{ block.super }}{% include 'admin/icons.html' %}<script src="{% static 'admin/store.js' %}?v=2" defer></script>{% endblock %}

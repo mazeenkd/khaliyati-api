@@ -1,0 +1,8 @@
+{% extends "admin/change_list.html" %}
+{% load merchant_filters %}
+{% block search %}
+  {% if opts.model_name != "order" %}{{ block.super }}{% endif %}
+  {% if cl.has_filters %}{% merchant_filters cl %}{% endif %}
+{% endblock %}
+{% block filters %}{% endblock %}
+{% block date_hierarchy %}{% if opts.model_name != "order" %}{{ block.super }}{% endif %}{% endblock %}
